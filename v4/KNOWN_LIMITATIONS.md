@@ -22,6 +22,7 @@
 14. Phase 3A moves to six clean-room common-corruption categories and improves all six errors, aggregate uncertainty, controlled rank, and every family sign, but its all-required gate fails because top-1 accuracy-selection regret worsens from 0.1083pp to 0.1367pp. These operators are not official ImageNet-C, the models remain tiny, and the experiment remains within CIFAR-100.
 15. Phase 3B prospectively replicates the favorable Phase-3A error/rank pattern with fresh CIFAR-10 banks, images, seeds, and target words: all six errors and family signs improve and the aggregate interval is positive. Its unchanged gate nevertheless fails 6/7 because accuracy-selection regret worsens from 0.7125pp to 0.7275pp. It reuses the same clean-room corruption source, and some images were used by historical Phase 1, so it is neither official CIFAR-C nor globally untouched evidence.
 16. The V1--V3 research loop repeatedly inspected related benchmark families. These results are development evidence, not an untouched final confirmation.
+17. Phase 3C's official CIFAR-10-C follow-up was assessed but not run: the archive and candidate pretrained checkpoints were absent locally, and their download hosts were inaccessible from the sandbox. This is an operationally missing experiment, not a scientific failure. Official CIFAR-C, ImageNet-C, and modern public-checkpoint performance therefore remain untested.
 
 ## 2. Metric comparability
 

@@ -1,18 +1,18 @@
-# Shift Algebra: Non-Commutative Operator Semigroups for Compositional Distribution Shift Forecasting
+# Shift Algebra: Composition-Aware Shift Forecasting — Evidence and Limits
 
 [![Reproducibility](https://img.shields.io/badge/Reproducibility-Verified%20(v1%20%7C%20v2%20%7C%20v3)-brightgreen)](#quick-start--single-command-reproducibility)
 [![Zero Leakage Audit](https://img.shields.io/badge/Leakage%20Audit-12%2F12%20PASS-blue)](#zero-leakage--data-hygiene-guarantees)
 [![Datasets](https://img.shields.io/badge/Datasets-CIFAR--10%20%7C%20Fashion--MNIST%20%7C%20CIFAR--100%20%7C%20Synthetic-orange)](#gap-4-external-generalization-second-architecture--two-external-datasets)
 
-> **TL;DR**: When real-world distribution shifts stack in sequence ($X_1 \circ X_2 \circ \cdots \circ X_m$, e.g., *Contrast $\to$ Blur $\to$ Noise*), how much will a deployed neural network degrade—**without** running data from every exponential combination through the model?
+> **Current scientific result (V4):** Evidence is mixed. On the tested CIFAR-100 synthetic-corruption protocols, Phase 2F/2G improved six-metric error, controlled ranking, and model selection. On two prospective clean-room common-corruption confirmations, Phase 3A/3B improved error and ranking but both unchanged all-required gates failed 6/7 because top-1 selection regret was slightly worse.
 >
-> **Shift Algebra (`M_B`)** maps each single shift $X_i$ to a **block-upper-triangular $3 \times 3$ matrix operator** $\mathbf{T}_{X_i} \in \mathrm{UT}_3(\mathbb{R}^L)$ that unifies:
-> 1. **Sub-additive $L_p$ power-semigroup accumulation** ($\Phi_p^{-1}(\sum_i \Phi_p(\Delta B_i))$, capturing bounded manifold saturation on $m \ge 3$ shifts), and
-> 2. **Orthogonal symmetric + antisymmetric Heisenberg Lie-group blocks** (capturing non-commutative shift-order effects such as $\text{Blur} \circ \text{Noise} \neq \text{Noise} \circ \text{Blur}$ with **90% order-direction accuracy** and **zero associativity error**).
+> **Scope boundary:** Phase 3A/3B use the same clean-room corruption implementation; official CIFAR-10-C was assessed but not run because its data and candidate pretrained checkpoints were inaccessible. The results do not establish a universal non-commutative algebra, reliable selection under realistic corruption, or official CIFAR-C performance.
 
 ---
 
-## Five-Line Summary of What This Repository Proves
+> Read [`v4/CURRENT_SCIENTIFIC_CONCLUSION.md`](v4/CURRENT_SCIENTIFIC_CONCLUSION.md) for the full evidence synthesis and [`v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md`](v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md) for the official CIFAR-10-C stop decision.
+
+## Historical V1–V3 Summary (Later Qualified by V4 Evidence)
 
 1. **Model degradation under stacked shifts follows a real algebraic law, not black-box guesswork**: our operator algebra (`M_B`) ranks **#1 out of 14 methods** (`BPE = 0.0152`, `TripBPE = 0.0122` #1, `accMAE = 4.24pp`), cutting linear addition error by **37×**, mean-pooling by **3.6×**, and parameter-matched MLPs by **2.3×** ($p_{\text{Holm}} \le 6.5 \times 10^{-7}$).
 2. **Both algebraic pieces are strictly necessary**: removing sub-additive $L_p$ saturation ($p \equiv 1$, `M_Ord_noLp`) makes error **7.7× worse** (`0.0152 → 0.1170`), while removing the non-commutative Heisenberg commutator (`M_B_nocomm`) degrades order-pair error **3.1×** and collapses order-direction sign accuracy from **90% down to 16%**.

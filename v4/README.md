@@ -1,6 +1,6 @@
 # Shift Algebra V4 Development Workspace
 
-This folder executes [`NEURIPS_DEVELOPMENT_PLAN.md`](../NEURIPS_DEVELOPMENT_PLAN.md) without changing the historical V1--V3 implementation or results.
+This folder executes [`NEURIPS_DEVELOPMENT_PLAN.md`](../NEURIPS_DEVELOPMENT_PLAN.md) without changing the historical V1--V3 implementation or results. The current evidence boundary is summarized in [`CURRENT_SCIENTIFIC_CONCLUSION.md`](CURRENT_SCIENTIFIC_CONCLUSION.md).
 
 ## Phase status
 
@@ -19,13 +19,13 @@ This folder executes [`NEURIPS_DEVELOPMENT_PLAN.md`](../NEURIPS_DEVELOPMENT_PLAN
 | **2H. Order-awareness ablation** | **COMPLETE — PRIMARY GATE FAILED** | Symmetric composition 0.352 vs order-aware 0.349; 4/6 metrics and reversal contrast improve, but controlled rank declines 0.732→0.729 |
 | **3A. Realistic-corruption composition** | **COMPLETE — PRIMARY GATE FAILED** | Six common-corruption categories: all six MAEs and rank improve, aggregate CI is positive, but accuracy-selection regret worsens 0.1083→0.1367pp; gate 6/7 |
 | **3B. Prospective CIFAR-10 replication** | **COMPLETE — REPLICATION GATE FAILED** | All six MAEs, rank, aggregate CI, and 6/6 family signs improve; strict accuracy regret worsens 0.7125→0.7275pp; gate 6/7 |
-| 3C. Larger/official corruption benchmark | NOT STARTED | Phases 3A/3B are not official CIFAR-C, ImageNet-C, or ImageNet |
+| 3C. Official CIFAR-10-C feasibility review | **ASSESSED — NOT RUN (DATA/CHECKPOINT ACCESS BLOCKED)** | No local official archive or pretrained checkpoints; download hosts are inaccessible here. No scientific result or gate. See [`phase3c/FEASIBILITY_AND_STOP_REPORT.md`](phase3c/FEASIBILITY_AND_STOP_REPORT.md) |
 | 4. Natural/hybrid shifts | NOT STARTED | — |
 | 5. Method freeze/preregistration | NOT STARTED | — |
 | 6. One-shot final evaluation | NOT STARTED | — |
 | 7. Paper and artifact | NOT STARTED | — |
 
-Completed Phase-1, Phase-1B, Phase-2 pilot, Phase-2B, Phase-2C, Phase-2D, Phase-2E, Phase-2F, Phase-2G, Phase-2H, Phase-3A, and Phase-3B results are documented in their frozen reports. Phase 3B prospectively reproduced Phase 3A's favorable six-metric error/rank pattern on CIFAR-10 but failed the same all-required selection-regret criterion. No result should be inferred for unstarted Phase 3C or Phases 4--7.
+Completed Phase-1, Phase-1B, Phase-2 pilot, Phase-2B, Phase-2C, Phase-2D, Phase-2E, Phase-2F, Phase-2G, Phase-2H, Phase-3A, and Phase-3B results are documented in their frozen reports. Phase 3B prospectively reproduced Phase 3A's favorable six-metric error/rank pattern on CIFAR-10 but failed the same all-required selection-regret criterion. Phase 3C was assessed but not executed because the official CIFAR-10-C archive and candidate pretrained checkpoints were not accessible in this sandbox; that is no scientific result. Phases 4--7 remain unrun.
 
 ## Layout
 

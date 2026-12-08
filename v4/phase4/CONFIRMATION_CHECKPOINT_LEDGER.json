@@ -1,5 +1,8 @@
 {
-  "behavior_opened": false,
+  "behavior_csv_sha256": "a9a367aa01c902ece2316d42c21b70705be1d64f02ee38e9e8dab78b78239593",
+  "behavior_opened": true,
+  "behavior_opened_once": true,
+  "behavior_opening_started_utc": "2026-12-08T18:50:11Z",
   "checkpoints": [
     {
       "epoch": 1,
@@ -401,7 +404,8 @@
   "frozen_method_sha256": "b97ae41e6d90e9c101d8bf46c1b17b19bff40f2c8057843a42c306a88f003f7a",
   "lineages": 18,
   "models": 36,
+  "opened_utc": "2026-12-08T19:03:28Z",
   "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
-  "status": "PHASE4_CONFIRMATION_CHECKPOINTS_HASHED_BEHAVIOR_UNOPENED",
+  "status": "PHASE4_CONFIRMATION_BEHAVIOR_OPENED_ONCE",
   "training_json_sha256": "e447ce2c8d52c7ae67608505a930e7d34e7c8d513f0cf35d2000e73bb838978f"
 }

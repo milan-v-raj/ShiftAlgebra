@@ -1,0 +1,25 @@
+{
+  "behavior_csv": "v4/phase4/results/confirmation-behavior.csv",
+  "conditions": 97,
+  "elapsed_seconds": 798.0314712524414,
+  "lineages": 18,
+  "metrics": [
+    "margin",
+    "feature_drift",
+    "ece",
+    "balanced_accuracy",
+    "accuracy",
+    "mean_confidence"
+  ],
+  "models": 36,
+  "partition": {
+    "offset": 70,
+    "per_class": 10
+  },
+  "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
+  "samples_per_condition": 1000,
+  "sha256": "a9a367aa01c902ece2316d42c21b70705be1d64f02ee38e9e8dab78b78239593",
+  "split": "confirmation",
+  "status": "PHASE4_CONFIRMATION_BEHAVIOR_OPENED_ONCE",
+  "training_json_sha256": "e447ce2c8d52c7ae67608505a930e7d34e7c8d513f0cf35d2000e73bb838978f"
+}

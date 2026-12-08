@@ -8,6 +8,7 @@ Phase 4 tested whether five bidirectional pair groups (10 directed measurements)
 - [`PHASE4_MANIFEST.json`](PHASE4_MANIFEST.json) — deterministic model roster, seeds, image offsets, target words, and random pair designs.
 - [`FROZEN_PHASE4_METHODS.json`](FROZEN_PHASE4_METHODS.json) — development-only `q` values, fitted coefficients, selected-five design, all 20 random-design fits, source hashes, and the development behavior hash.
 - [`PHASE4_RESULTS.md`](PHASE4_RESULTS.md) — concise confirmation report; full metrics and intervals are in `results/PHASE4_ANALYSIS.json`.
+- [`POSTHOC_PAIR_DIAGNOSTIC.md`](POSTHOC_PAIR_DIAGNOSTIC.md) — exploratory fixed-coefficient pair deletions; this does not change the frozen confirmation result or gate.
 
 ## Execution state
 

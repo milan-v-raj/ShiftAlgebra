@@ -1,0 +1,489 @@
+{
+  "dataset_training_images": 50000,
+  "elapsed_seconds": 1584.8321232795715,
+  "lineages": 18,
+  "models": 36,
+  "normalization_mean": [
+    0.5070751309394836,
+    0.48654887080192566,
+    0.44091784954071045
+  ],
+  "normalization_std": [
+    0.2673342823982239,
+    0.2564384639263153,
+    0.2761504650115967
+  ],
+  "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
+  "split": "development",
+  "status": "PHASE4_DEVELOPMENT_BANK_TRAINED",
+  "summaries": [
+    {
+      "elapsed_seconds": 138.6012668609619,
+      "family": "residual_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-erm_flip-s81100-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-residual_holdout-erm_flip-s81100-e1",
+          "sha256": "0afe6635667bbca8119c5e66de8133fa1d200195489d79bf0b8f45bdc7597982",
+          "train_accuracy": 0.0645,
+          "train_loss": 4.179111064453125
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-erm_flip-s81100-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-residual_holdout-erm_flip-s81100-e2",
+          "sha256": "eb67c328d6d1435750692c4128212d3abf4fd8b47c9e13ac53e43a487dc19a3d",
+          "train_accuracy": 0.12622,
+          "train_loss": 3.6859514041137693
+        }
+      ],
+      "lineage_id": "p4-development-residual_holdout-erm_flip-s81100",
+      "parameter_count": 34564,
+      "recipe": "erm_flip",
+      "seed": 81100
+    },
+    {
+      "elapsed_seconds": 138.79957604408264,
+      "family": "residual_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-label_smooth-s81101-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-residual_holdout-label_smooth-s81101-e1",
+          "sha256": "81fdb854664fe7fa4818111f074bc3284977744b91bb98fbb2bfd8cdac1f6dc6",
+          "train_accuracy": 0.06506,
+          "train_loss": 4.254291902313232
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-label_smooth-s81101-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-residual_holdout-label_smooth-s81101-e2",
+          "sha256": "2623d121e6cc2d866022a1f18dcf2b19702fc35c2974b04cbde36290eaae8a24",
+          "train_accuracy": 0.13024,
+          "train_loss": 3.8533611237335204
+        }
+      ],
+      "lineage_id": "p4-development-residual_holdout-label_smooth-s81101",
+      "parameter_count": 34564,
+      "recipe": "label_smooth",
+      "seed": 81101
+    },
+    {
+      "elapsed_seconds": 144.12721395492554,
+      "family": "residual_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-noise_aug-s81102-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-residual_holdout-noise_aug-s81102-e1",
+          "sha256": "9b27dac305c71e2d891ec7fa6037bbe19d61bdb10bcf01c41c6044464ae178ee",
+          "train_accuracy": 0.06278,
+          "train_loss": 4.189339863204956
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-residual_holdout-noise_aug-s81102-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-residual_holdout-noise_aug-s81102-e2",
+          "sha256": "9b840b066e3e50b265e40d9ca31b5ae1a686f0c3a29bba7510b75b1d08c07eee",
+          "train_accuracy": 0.12132,
+          "train_loss": 3.702637902908325
+        }
+      ],
+      "lineage_id": "p4-development-residual_holdout-noise_aug-s81102",
+      "parameter_count": 34564,
+      "recipe": "noise_aug",
+      "seed": 81102
+    },
+    {
+      "elapsed_seconds": 39.967883825302124,
+      "family": "depthwise_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-erm_flip-s81200-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-depthwise_holdout-erm_flip-s81200-e1",
+          "sha256": "ca7da53c8bd7dd79748ccfd3c88b0704297c0903b646a44540e140544a66f992",
+          "train_accuracy": 0.06536,
+          "train_loss": 4.173706301269531
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-erm_flip-s81200-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-depthwise_holdout-erm_flip-s81200-e2",
+          "sha256": "38b7e9b4fe50cb95d0897af51170d7a0ed52b01fcf55cfae924c83d51d37cb3a",
+          "train_accuracy": 0.14036,
+          "train_loss": 3.5924965430450437
+        }
+      ],
+      "lineage_id": "p4-development-depthwise_holdout-erm_flip-s81200",
+      "parameter_count": 17244,
+      "recipe": "erm_flip",
+      "seed": 81200
+    },
+    {
+      "elapsed_seconds": 39.9648060798645,
+      "family": "depthwise_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-label_smooth-s81201-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-depthwise_holdout-label_smooth-s81201-e1",
+          "sha256": "cbfb2bf55c6e65e7814ee16ed127a53e9c80ca3dd9c4122dfe7845c604b1e20c",
+          "train_accuracy": 0.06504,
+          "train_loss": 4.243940000305176
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-label_smooth-s81201-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-depthwise_holdout-label_smooth-s81201-e2",
+          "sha256": "16b6cbacbac2dc595b843377f7500a110710b0bfa8be9e59afb699883a1896e2",
+          "train_accuracy": 0.13838,
+          "train_loss": 3.8178329159545896
+        }
+      ],
+      "lineage_id": "p4-development-depthwise_holdout-label_smooth-s81201",
+      "parameter_count": 17244,
+      "recipe": "label_smooth",
+      "seed": 81201
+    },
+    {
+      "elapsed_seconds": 42.05965566635132,
+      "family": "depthwise_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-noise_aug-s81202-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-depthwise_holdout-noise_aug-s81202-e1",
+          "sha256": "9aa76f5790e9a2ce11a176df87f742f6432d32cb826b8a752e511981a7bc9417",
+          "train_accuracy": 0.0615,
+          "train_loss": 4.20123606376648
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-depthwise_holdout-noise_aug-s81202-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-depthwise_holdout-noise_aug-s81202-e2",
+          "sha256": "7e2ae18c7caa83601642cabbb1301b3b3e018db341e57cfe2cc5cccfa845a486",
+          "train_accuracy": 0.13706,
+          "train_loss": 3.6272251778411864
+        }
+      ],
+      "lineage_id": "p4-development-depthwise_holdout-noise_aug-s81202",
+      "parameter_count": 17244,
+      "recipe": "noise_aug",
+      "seed": 81202
+    },
+    {
+      "elapsed_seconds": 39.69203805923462,
+      "family": "convnext_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-erm_flip-s81300-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-convnext_holdout-erm_flip-s81300-e1",
+          "sha256": "e2ebec3c916dd4e1d395a9fcda9a7623df4386fdb3b73e52b3cff312079507cc",
+          "train_accuracy": 0.072,
+          "train_loss": 4.140932688522339
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-erm_flip-s81300-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-convnext_holdout-erm_flip-s81300-e2",
+          "sha256": "14bb8421ea0de1dc08e5b08c019a9f08ba898aa258ded9f3c9666fcc0c956c62",
+          "train_accuracy": 0.14192,
+          "train_loss": 3.640864909515381
+        }
+      ],
+      "lineage_id": "p4-development-convnext_holdout-erm_flip-s81300",
+      "parameter_count": 27932,
+      "recipe": "erm_flip",
+      "seed": 81300
+    },
+    {
+      "elapsed_seconds": 43.55345964431763,
+      "family": "convnext_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-label_smooth-s81301-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-convnext_holdout-label_smooth-s81301-e1",
+          "sha256": "31ce60cd362c4816073b95f9bbd932ea2153401f7e462fdef853a346f999f4e7",
+          "train_accuracy": 0.0717,
+          "train_loss": 4.229598824539185
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-label_smooth-s81301-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-convnext_holdout-label_smooth-s81301-e2",
+          "sha256": "7ee05a41d39715c13f7900f596833f1a9cdefe819c2f0e27eeca12c43696738c",
+          "train_accuracy": 0.1439,
+          "train_loss": 3.825601372680664
+        }
+      ],
+      "lineage_id": "p4-development-convnext_holdout-label_smooth-s81301",
+      "parameter_count": 27932,
+      "recipe": "label_smooth",
+      "seed": 81301
+    },
+    {
+      "elapsed_seconds": 44.39055418968201,
+      "family": "convnext_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-noise_aug-s81302-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-convnext_holdout-noise_aug-s81302-e1",
+          "sha256": "826056fb407ff8f4d0c005a200832d758d36f0a8179e40c026b1c7b56755a073",
+          "train_accuracy": 0.06874,
+          "train_loss": 4.143841013412476
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-convnext_holdout-noise_aug-s81302-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-convnext_holdout-noise_aug-s81302-e2",
+          "sha256": "63f8831ac109b76cb630a200efa4e915983290f2a012572a5c4ac2c14445e657",
+          "train_accuracy": 0.14118,
+          "train_loss": 3.648641806869507
+        }
+      ],
+      "lineage_id": "p4-development-convnext_holdout-noise_aug-s81302",
+      "parameter_count": 27932,
+      "recipe": "noise_aug",
+      "seed": 81302
+    },
+    {
+      "elapsed_seconds": 64.78797340393066,
+      "family": "shuffle_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-erm_flip-s81400-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-shuffle_holdout-erm_flip-s81400-e1",
+          "sha256": "ea38bf8f575d63fd399acf439134a176eb4ceb7a68bee92f7119d4f53ebb91d6",
+          "train_accuracy": 0.0499,
+          "train_loss": 4.325240553817749
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-erm_flip-s81400-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-shuffle_holdout-erm_flip-s81400-e2",
+          "sha256": "187930965e3df3a8d3a992bf1df3aed6fea2af2d4ae206d1bd3f691c4396abfd",
+          "train_accuracy": 0.10538,
+          "train_loss": 3.862225092010498
+        }
+      ],
+      "lineage_id": "p4-development-shuffle_holdout-erm_flip-s81400",
+      "parameter_count": 6788,
+      "recipe": "erm_flip",
+      "seed": 81400
+    },
+    {
+      "elapsed_seconds": 66.38584041595459,
+      "family": "shuffle_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-label_smooth-s81401-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-shuffle_holdout-label_smooth-s81401-e1",
+          "sha256": "8851500319bd6427288419bc05ebe83a39e92f3e4ff00793c7eba1dbdb7e9759",
+          "train_accuracy": 0.05378,
+          "train_loss": 4.402680805053711
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-label_smooth-s81401-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-shuffle_holdout-label_smooth-s81401-e2",
+          "sha256": "dfd5a4bc68d4193e8fef69093426db416a9a78e1ca128a46ba5d06a2a0d140b5",
+          "train_accuracy": 0.11804,
+          "train_loss": 3.968996781921387
+        }
+      ],
+      "lineage_id": "p4-development-shuffle_holdout-label_smooth-s81401",
+      "parameter_count": 6788,
+      "recipe": "label_smooth",
+      "seed": 81401
+    },
+    {
+      "elapsed_seconds": 62.517805337905884,
+      "family": "shuffle_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-noise_aug-s81402-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-shuffle_holdout-noise_aug-s81402-e1",
+          "sha256": "49d9756274fdb8ff199f880021a3192fb94ef5ce7875300a0aa162f57c6cf5d5",
+          "train_accuracy": 0.04938,
+          "train_loss": 4.318321675567627
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-shuffle_holdout-noise_aug-s81402-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-shuffle_holdout-noise_aug-s81402-e2",
+          "sha256": "a661e77f119623bdad5b69cfc56344f663ba6fc38a7189ef9efceb33c12c700a",
+          "train_accuracy": 0.10454,
+          "train_loss": 3.878620345916748
+        }
+      ],
+      "lineage_id": "p4-development-shuffle_holdout-noise_aug-s81402",
+      "parameter_count": 6788,
+      "recipe": "noise_aug",
+      "seed": 81402
+    },
+    {
+      "elapsed_seconds": 117.94207286834717,
+      "family": "dilated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-erm_flip-s81500-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-dilated_holdout-erm_flip-s81500-e1",
+          "sha256": "ffd512b39b022d36adb955df9d618bcd5487a1e82b5bed633e17bda4d988f12d",
+          "train_accuracy": 0.04592,
+          "train_loss": 4.296450663909912
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-erm_flip-s81500-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-dilated_holdout-erm_flip-s81500-e2",
+          "sha256": "9c988d33ad6e5fdd662a67a0c5a8285b356a0ab9cf3a9f02cdaf5250815bb851",
+          "train_accuracy": 0.08758,
+          "train_loss": 3.959330891494751
+        }
+      ],
+      "lineage_id": "p4-development-dilated_holdout-erm_flip-s81500",
+      "parameter_count": 15196,
+      "recipe": "erm_flip",
+      "seed": 81500
+    },
+    {
+      "elapsed_seconds": 117.83771133422852,
+      "family": "dilated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-label_smooth-s81501-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-dilated_holdout-label_smooth-s81501-e1",
+          "sha256": "f96e83734314bab0d759a93653cb5193600ec93bbbcdd916c8bd82f825cce0e8",
+          "train_accuracy": 0.04442,
+          "train_loss": 4.361939868927002
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-label_smooth-s81501-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-dilated_holdout-label_smooth-s81501-e2",
+          "sha256": "6844e4f31f90561e4366d93cb1262ddccb67754d5deecfdadebaf31073f713e6",
+          "train_accuracy": 0.09128,
+          "train_loss": 4.092630217285156
+        }
+      ],
+      "lineage_id": "p4-development-dilated_holdout-label_smooth-s81501",
+      "parameter_count": 15196,
+      "recipe": "label_smooth",
+      "seed": 81501
+    },
+    {
+      "elapsed_seconds": 114.89019775390625,
+      "family": "dilated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-noise_aug-s81502-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-dilated_holdout-noise_aug-s81502-e1",
+          "sha256": "2c3b5f6e8f1a8c9687ce04887632d7e2f84500a6051840f90119b37769f8ca98",
+          "train_accuracy": 0.03892,
+          "train_loss": 4.321712084503174
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-dilated_holdout-noise_aug-s81502-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-dilated_holdout-noise_aug-s81502-e2",
+          "sha256": "5fb3b9fc6477dae473629665c25667ceea4d5575ecb4e6eaf8895180cbd3fa8c",
+          "train_accuracy": 0.08196,
+          "train_loss": 4.008961417694092
+        }
+      ],
+      "lineage_id": "p4-development-dilated_holdout-noise_aug-s81502",
+      "parameter_count": 15196,
+      "recipe": "noise_aug",
+      "seed": 81502
+    },
+    {
+      "elapsed_seconds": 120.89199495315552,
+      "family": "gated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-erm_flip-s81600-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-gated_holdout-erm_flip-s81600-e1",
+          "sha256": "988c2a2f4ef471107d81a7309432c29b578cf4a7e656cee30a3a78aaa559812f",
+          "train_accuracy": 0.08074,
+          "train_loss": 4.079925933151245
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-erm_flip-s81600-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-gated_holdout-erm_flip-s81600-e2",
+          "sha256": "8f82cc128cda50c15d1de2ddc2100c22335e69dc2feffe2436194e5f6d7c7b25",
+          "train_accuracy": 0.15256,
+          "train_loss": 3.542594225692749
+        }
+      ],
+      "lineage_id": "p4-development-gated_holdout-erm_flip-s81600",
+      "parameter_count": 71324,
+      "recipe": "erm_flip",
+      "seed": 81600
+    },
+    {
+      "elapsed_seconds": 117.5133068561554,
+      "family": "gated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-label_smooth-s81601-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-gated_holdout-label_smooth-s81601-e1",
+          "sha256": "44c489445187d56b8ad0b0870b7fe2b5aa2249a239322e2e0fdcb3c38a3dbcdc",
+          "train_accuracy": 0.07912,
+          "train_loss": 4.177718363494873
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-label_smooth-s81601-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-gated_holdout-label_smooth-s81601-e2",
+          "sha256": "4f96acb98a4f9d758ba2b8c68194f30a8d9b7b8b977ed648a5b80dcb5f689fd2",
+          "train_accuracy": 0.15374,
+          "train_loss": 3.7552081410980223
+        }
+      ],
+      "lineage_id": "p4-development-gated_holdout-label_smooth-s81601",
+      "parameter_count": 71324,
+      "recipe": "label_smooth",
+      "seed": 81601
+    },
+    {
+      "elapsed_seconds": 129.84735226631165,
+      "family": "gated_holdout",
+      "history": [
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-noise_aug-s81602-e1.pt",
+          "epoch": 1,
+          "model_id": "p4-development-gated_holdout-noise_aug-s81602-e1",
+          "sha256": "81f5d7d748522882a75dc993b249b408acfe529bdbef95308d4ac62814b75d99",
+          "train_accuracy": 0.07916,
+          "train_loss": 4.078667085342407
+        },
+        {
+          "checkpoint": "checkpoints_v4/phase4/p4-development-gated_holdout-noise_aug-s81602-e2.pt",
+          "epoch": 2,
+          "model_id": "p4-development-gated_holdout-noise_aug-s81602-e2",
+          "sha256": "e58007c583ac8ce288e280dc1f4cbe0cb9cf6beead038743e2992f771def46a5",
+          "train_accuracy": 0.14996,
+          "train_loss": 3.558457921829224
+        }
+      ],
+      "lineage_id": "p4-development-gated_holdout-noise_aug-s81602",
+      "parameter_count": 71324,
+      "recipe": "noise_aug",
+      "seed": 81602
+    }
+  ]
+}

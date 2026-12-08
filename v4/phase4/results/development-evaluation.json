@@ -1,0 +1,25 @@
+{
+  "behavior_csv": "v4/phase4/results/development-behavior.csv",
+  "conditions": 97,
+  "elapsed_seconds": 769.6390662193298,
+  "lineages": 18,
+  "metrics": [
+    "margin",
+    "feature_drift",
+    "ece",
+    "balanced_accuracy",
+    "accuracy",
+    "mean_confidence"
+  ],
+  "models": 36,
+  "partition": {
+    "offset": 60,
+    "per_class": 10
+  },
+  "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
+  "samples_per_condition": 1000,
+  "sha256": "6c4644274756c20ccb2812d02ec1596339001ab219e7d525f63d6322d921a833",
+  "split": "development",
+  "status": "PHASE4_DEVELOPMENT_BEHAVIOR_EVALUATED",
+  "training_json_sha256": "ad9987ee5738bba143052ebb3eceb8469e5b120a4f700ae528f24b5ee58db166"
+}

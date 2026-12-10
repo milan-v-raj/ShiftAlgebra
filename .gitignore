@@ -15,3 +15,6 @@ results_v2/models/
 __pycache__/
 *.pyc
 .venv/
+
+# Generated handoff bundle; keep source utilities tracked, not the archive.
+handoff/*.zip

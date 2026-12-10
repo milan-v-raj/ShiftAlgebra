@@ -1,6 +1,6 @@
 # Shift Algebra V4 Development Workspace
 
-This folder executes [`NEURIPS_DEVELOPMENT_PLAN.md`](../NEURIPS_DEVELOPMENT_PLAN.md) without changing the historical V1--V3 implementation or results. The current evidence boundary is summarized in [`CURRENT_SCIENTIFIC_CONCLUSION.md`](CURRENT_SCIENTIFIC_CONCLUSION.md).
+This folder executes [`NEURIPS_DEVELOPMENT_PLAN.md`](../NEURIPS_DEVELOPMENT_PLAN.md) without changing the historical V1--V3 implementation or results. The plain-language history from Phase 1 through Phase 3 is in [`PROJECT_JOURNEY_PHASE1_TO_PHASE3.md`](../PROJECT_JOURNEY_PHASE1_TO_PHASE3.md), with a [`LaTeX source`](../PROJECT_JOURNEY_PHASE1_TO_PHASE3.tex); the current evidence boundary is summarized in [`CURRENT_SCIENTIFIC_CONCLUSION.md`](CURRENT_SCIENTIFIC_CONCLUSION.md).
 
 ## Phase status
 

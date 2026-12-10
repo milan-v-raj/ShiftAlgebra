@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "note": "Template only. No Phase-3C model bank has been selected or verified. Add entries only after checking source, license, preprocessing, class mapping, and an authoritative SHA-256 checksum.",
+  "models": [
+  ]
+}

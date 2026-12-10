@@ -10,7 +10,7 @@
 
 ---
 
-> Read [`v4/CURRENT_SCIENTIFIC_CONCLUSION.md`](v4/CURRENT_SCIENTIFIC_CONCLUSION.md) for the full evidence synthesis and [`v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md`](v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md) for the official CIFAR-10-C stop decision.
+> For an easy-to-read history of the V4 experiments, see [`PROJECT_JOURNEY_PHASE1_TO_PHASE3.md`](PROJECT_JOURNEY_PHASE1_TO_PHASE3.md) or its [`LaTeX source`](PROJECT_JOURNEY_PHASE1_TO_PHASE3.tex). The [`current scientific conclusion`](v4/CURRENT_SCIENTIFIC_CONCLUSION.md) and [`Phase-3C feasibility report`](v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md) give the concise evidence summary and official CIFAR-10-C stop decision.
 
 ## Historical V1–V3 Summary (Later Qualified by V4 Evidence)
 

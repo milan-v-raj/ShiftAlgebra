@@ -1,0 +1,2100 @@
+{
+  "chance": 0.01,
+  "compute": {
+    "device": "CPU only",
+    "model": "existing lightweight CIFAR-100 model families, two epochs, 18 fresh lineages per split",
+    "resource_budget": {
+      "cores": 2,
+      "disk_gb": 20,
+      "ram_gb": 3.8
+    },
+    "threads": 2
+  },
+  "corruptions": {
+    "parameters": {
+      "Brightness": {
+        "offset": 0.12
+      },
+      "GaussianNoise": {
+        "seed": 31001,
+        "sigma": 0.06
+      },
+      "JPEGCompression": {
+        "quantization_scale": 0.55
+      },
+      "MotionBlur": {
+        "kernel_size": 5
+      },
+      "Pixelate": {
+        "downsample_size": 16
+      },
+      "ShotNoise": {
+        "count_scale": 80.0,
+        "seed": 31101
+      }
+    },
+    "primitives": [
+      "Brightness",
+      "GaussianNoise",
+      "JPEGCompression",
+      "MotionBlur",
+      "Pixelate",
+      "ShotNoise"
+    ]
+  },
+  "counts": {
+    "all_directed_pair_measurements": 30,
+    "all_pair_groups": 15,
+    "calibration_conditions": 37,
+    "families": 6,
+    "five_group_directed_pair_measurements": 10,
+    "lineages_per_split": 18,
+    "random_five_group_designs": 20,
+    "recipes": 3,
+    "reversal_groups_per_split": 30,
+    "samples_per_condition": 1000,
+    "snapshots_per_split": 36,
+    "target_words_per_split": 60
+  },
+  "data_provenance": {
+    "canonical_test_md5": "f0ef6b0ae62326f3e7ffdfab6717acfc",
+    "canonical_test_pixel_matches": 10000,
+    "class_names": [
+      "apple",
+      "aquarium_fish",
+      "baby",
+      "bear",
+      "beaver",
+      "bed",
+      "bee",
+      "beetle",
+      "bicycle",
+      "bottle",
+      "bowl",
+      "boy",
+      "bridge",
+      "bus",
+      "butterfly",
+      "camel",
+      "can",
+      "castle",
+      "caterpillar",
+      "cattle",
+      "chair",
+      "chimpanzee",
+      "clock",
+      "cloud",
+      "cockroach",
+      "couch",
+      "crab",
+      "crocodile",
+      "cup",
+      "dinosaur",
+      "dolphin",
+      "elephant",
+      "flatfish",
+      "forest",
+      "fox",
+      "girl",
+      "hamster",
+      "house",
+      "kangaroo",
+      "keyboard",
+      "lamp",
+      "lawn_mower",
+      "leopard",
+      "lion",
+      "lizard",
+      "lobster",
+      "man",
+      "maple_tree",
+      "motorcycle",
+      "mountain",
+      "mouse",
+      "mushroom",
+      "oak_tree",
+      "orange",
+      "orchid",
+      "otter",
+      "palm_tree",
+      "pear",
+      "pickup_truck",
+      "pine_tree",
+      "plain",
+      "plate",
+      "poppy",
+      "porcupine",
+      "possum",
+      "rabbit",
+      "raccoon",
+      "ray",
+      "road",
+      "rocket",
+      "rose",
+      "sea",
+      "seal",
+      "shark",
+      "shrew",
+      "skunk",
+      "skyscraper",
+      "snail",
+      "snake",
+      "spider",
+      "squirrel",
+      "streetcar",
+      "sunflower",
+      "sweet_pepper",
+      "table",
+      "tank",
+      "telephone",
+      "television",
+      "tiger",
+      "tractor",
+      "train",
+      "trout",
+      "tulip",
+      "turtle",
+      "wardrobe",
+      "whale",
+      "willow_tree",
+      "wolf",
+      "woman",
+      "worm"
+    ],
+    "image_transport": "https://github.com/cyizhuo/CIFAR-100-dataset",
+    "image_transport_commit": "b105b30e79972558f19db69658f34b9d0a9b009b",
+    "note": "GitHub repositories are transport only; dataset files are not redistributed.",
+    "test_count": 10000,
+    "test_pickle_transport": "https://github.com/DevFelas/cifar-100-python",
+    "test_pickle_transport_commit": "7113a884221682cf835bd6009d3bb0ffef134241",
+    "train_count": 50000
+  },
+  "dataset": "CIFAR-100 fine labels",
+  "image_partitions": {
+    "audit": "The two 1,000-image slices are disjoint from Phase-2F CIFAR-100 offsets 0-19 and 20-39, Phase-2G offset 40-59, and Phase-3A offsets 80-89 and 90-99 as recorded in their manifests. They are fresh to those V4 test partitions, not a new dataset or independent corruption benchmark.",
+    "confirmation": {
+      "offset": 70,
+      "per_class": 10
+    },
+    "development": {
+      "offset": 60,
+      "per_class": 10
+    }
+  },
+  "information_boundary": {
+    "confirmation_forecaster_input": "Identity, singles, and only the method's frozen pair design; no target-composition outcomes or target images for the primary R2 forecaster.",
+    "confirmation_method_fit": "Forbidden. The selected pair design, q, scales, and all coefficients must be frozen and pushed first.",
+    "confirmation_target_opening": "Once, after hashes and fitted methods are committed; retain unfavorable results without tuning.",
+    "development": "May use identity, single, all directed-pair, and development-target behavior."
+  },
+  "literature_baselines": {
+    "excluded_from_primary_gate": [
+      "ATC",
+      "test-time adaptation"
+    ],
+    "source_only": "Fit one global probit-space linear regression from identity/source accuracy to composition accuracy across all development model-by-target rows; clip probabilities to [1e-5, 1-1e-5], then apply using confirmation identity accuracy only. This is a source-only R2 baseline with no target-composition behavior inputs.",
+    "target_unlabeled": "ATC is an information-advantaged R3 reference because it uses unlabeled images from the actual target; it is not an apples-to-apples baseline for the target-free composition forecaster. Include only if verified official implementation and the required per-example confidence outputs are available; report separately."
+  },
+  "metrics": [
+    "margin",
+    "feature_drift",
+    "ece",
+    "balanced_accuracy",
+    "accuracy",
+    "mean_confidence"
+  ],
+  "models": [
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-erm_flip-s81100",
+      "model_id": "p4-development-residual_holdout-erm_flip-s81100-e1",
+      "parameter_count": 34564,
+      "recipe": "erm_flip",
+      "seed": 81100
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-erm_flip-s81100",
+      "model_id": "p4-development-residual_holdout-erm_flip-s81100-e2",
+      "parameter_count": 34564,
+      "recipe": "erm_flip",
+      "seed": 81100
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-label_smooth-s81101",
+      "model_id": "p4-development-residual_holdout-label_smooth-s81101-e1",
+      "parameter_count": 34564,
+      "recipe": "label_smooth",
+      "seed": 81101
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-label_smooth-s81101",
+      "model_id": "p4-development-residual_holdout-label_smooth-s81101-e2",
+      "parameter_count": 34564,
+      "recipe": "label_smooth",
+      "seed": 81101
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-noise_aug-s81102",
+      "model_id": "p4-development-residual_holdout-noise_aug-s81102-e1",
+      "parameter_count": 34564,
+      "recipe": "noise_aug",
+      "seed": 81102
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-development-residual_holdout-noise_aug-s81102",
+      "model_id": "p4-development-residual_holdout-noise_aug-s81102-e2",
+      "parameter_count": 34564,
+      "recipe": "noise_aug",
+      "seed": 81102
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-erm_flip-s81200",
+      "model_id": "p4-development-depthwise_holdout-erm_flip-s81200-e1",
+      "parameter_count": 17244,
+      "recipe": "erm_flip",
+      "seed": 81200
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-erm_flip-s81200",
+      "model_id": "p4-development-depthwise_holdout-erm_flip-s81200-e2",
+      "parameter_count": 17244,
+      "recipe": "erm_flip",
+      "seed": 81200
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-label_smooth-s81201",
+      "model_id": "p4-development-depthwise_holdout-label_smooth-s81201-e1",
+      "parameter_count": 17244,
+      "recipe": "label_smooth",
+      "seed": 81201
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-label_smooth-s81201",
+      "model_id": "p4-development-depthwise_holdout-label_smooth-s81201-e2",
+      "parameter_count": 17244,
+      "recipe": "label_smooth",
+      "seed": 81201
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-noise_aug-s81202",
+      "model_id": "p4-development-depthwise_holdout-noise_aug-s81202-e1",
+      "parameter_count": 17244,
+      "recipe": "noise_aug",
+      "seed": 81202
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-development-depthwise_holdout-noise_aug-s81202",
+      "model_id": "p4-development-depthwise_holdout-noise_aug-s81202-e2",
+      "parameter_count": 17244,
+      "recipe": "noise_aug",
+      "seed": 81202
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-erm_flip-s81300",
+      "model_id": "p4-development-convnext_holdout-erm_flip-s81300-e1",
+      "parameter_count": 27932,
+      "recipe": "erm_flip",
+      "seed": 81300
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-erm_flip-s81300",
+      "model_id": "p4-development-convnext_holdout-erm_flip-s81300-e2",
+      "parameter_count": 27932,
+      "recipe": "erm_flip",
+      "seed": 81300
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-label_smooth-s81301",
+      "model_id": "p4-development-convnext_holdout-label_smooth-s81301-e1",
+      "parameter_count": 27932,
+      "recipe": "label_smooth",
+      "seed": 81301
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-label_smooth-s81301",
+      "model_id": "p4-development-convnext_holdout-label_smooth-s81301-e2",
+      "parameter_count": 27932,
+      "recipe": "label_smooth",
+      "seed": 81301
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-noise_aug-s81302",
+      "model_id": "p4-development-convnext_holdout-noise_aug-s81302-e1",
+      "parameter_count": 27932,
+      "recipe": "noise_aug",
+      "seed": 81302
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-development-convnext_holdout-noise_aug-s81302",
+      "model_id": "p4-development-convnext_holdout-noise_aug-s81302-e2",
+      "parameter_count": 27932,
+      "recipe": "noise_aug",
+      "seed": 81302
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-erm_flip-s81400",
+      "model_id": "p4-development-shuffle_holdout-erm_flip-s81400-e1",
+      "parameter_count": 6788,
+      "recipe": "erm_flip",
+      "seed": 81400
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-erm_flip-s81400",
+      "model_id": "p4-development-shuffle_holdout-erm_flip-s81400-e2",
+      "parameter_count": 6788,
+      "recipe": "erm_flip",
+      "seed": 81400
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-label_smooth-s81401",
+      "model_id": "p4-development-shuffle_holdout-label_smooth-s81401-e1",
+      "parameter_count": 6788,
+      "recipe": "label_smooth",
+      "seed": 81401
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-label_smooth-s81401",
+      "model_id": "p4-development-shuffle_holdout-label_smooth-s81401-e2",
+      "parameter_count": 6788,
+      "recipe": "label_smooth",
+      "seed": 81401
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-noise_aug-s81402",
+      "model_id": "p4-development-shuffle_holdout-noise_aug-s81402-e1",
+      "parameter_count": 6788,
+      "recipe": "noise_aug",
+      "seed": 81402
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-development-shuffle_holdout-noise_aug-s81402",
+      "model_id": "p4-development-shuffle_holdout-noise_aug-s81402-e2",
+      "parameter_count": 6788,
+      "recipe": "noise_aug",
+      "seed": 81402
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-erm_flip-s81500",
+      "model_id": "p4-development-dilated_holdout-erm_flip-s81500-e1",
+      "parameter_count": 15196,
+      "recipe": "erm_flip",
+      "seed": 81500
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-erm_flip-s81500",
+      "model_id": "p4-development-dilated_holdout-erm_flip-s81500-e2",
+      "parameter_count": 15196,
+      "recipe": "erm_flip",
+      "seed": 81500
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-label_smooth-s81501",
+      "model_id": "p4-development-dilated_holdout-label_smooth-s81501-e1",
+      "parameter_count": 15196,
+      "recipe": "label_smooth",
+      "seed": 81501
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-label_smooth-s81501",
+      "model_id": "p4-development-dilated_holdout-label_smooth-s81501-e2",
+      "parameter_count": 15196,
+      "recipe": "label_smooth",
+      "seed": 81501
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-noise_aug-s81502",
+      "model_id": "p4-development-dilated_holdout-noise_aug-s81502-e1",
+      "parameter_count": 15196,
+      "recipe": "noise_aug",
+      "seed": 81502
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-development-dilated_holdout-noise_aug-s81502",
+      "model_id": "p4-development-dilated_holdout-noise_aug-s81502-e2",
+      "parameter_count": 15196,
+      "recipe": "noise_aug",
+      "seed": 81502
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-erm_flip-s81600",
+      "model_id": "p4-development-gated_holdout-erm_flip-s81600-e1",
+      "parameter_count": 71324,
+      "recipe": "erm_flip",
+      "seed": 81600
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-erm_flip-s81600",
+      "model_id": "p4-development-gated_holdout-erm_flip-s81600-e2",
+      "parameter_count": 71324,
+      "recipe": "erm_flip",
+      "seed": 81600
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-label_smooth-s81601",
+      "model_id": "p4-development-gated_holdout-label_smooth-s81601-e1",
+      "parameter_count": 71324,
+      "recipe": "label_smooth",
+      "seed": 81601
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-label_smooth-s81601",
+      "model_id": "p4-development-gated_holdout-label_smooth-s81601-e2",
+      "parameter_count": 71324,
+      "recipe": "label_smooth",
+      "seed": 81601
+    },
+    {
+      "bank_split": "development",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-noise_aug-s81602",
+      "model_id": "p4-development-gated_holdout-noise_aug-s81602-e1",
+      "parameter_count": 71324,
+      "recipe": "noise_aug",
+      "seed": 81602
+    },
+    {
+      "bank_split": "development",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-development-gated_holdout-noise_aug-s81602",
+      "model_id": "p4-development-gated_holdout-noise_aug-s81602-e2",
+      "parameter_count": 71324,
+      "recipe": "noise_aug",
+      "seed": 81602
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-erm_flip-s82100",
+      "model_id": "p4-confirmation-residual_holdout-erm_flip-s82100-e1",
+      "parameter_count": 34564,
+      "recipe": "erm_flip",
+      "seed": 82100
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-erm_flip-s82100",
+      "model_id": "p4-confirmation-residual_holdout-erm_flip-s82100-e2",
+      "parameter_count": 34564,
+      "recipe": "erm_flip",
+      "seed": 82100
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-label_smooth-s82101",
+      "model_id": "p4-confirmation-residual_holdout-label_smooth-s82101-e1",
+      "parameter_count": 34564,
+      "recipe": "label_smooth",
+      "seed": 82101
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-label_smooth-s82101",
+      "model_id": "p4-confirmation-residual_holdout-label_smooth-s82101-e2",
+      "parameter_count": 34564,
+      "recipe": "label_smooth",
+      "seed": 82101
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-noise_aug-s82102",
+      "model_id": "p4-confirmation-residual_holdout-noise_aug-s82102-e1",
+      "parameter_count": 34564,
+      "recipe": "noise_aug",
+      "seed": 82102
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "residual_holdout",
+      "lineage_id": "p4-confirmation-residual_holdout-noise_aug-s82102",
+      "model_id": "p4-confirmation-residual_holdout-noise_aug-s82102-e2",
+      "parameter_count": 34564,
+      "recipe": "noise_aug",
+      "seed": 82102
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-erm_flip-s82200",
+      "model_id": "p4-confirmation-depthwise_holdout-erm_flip-s82200-e1",
+      "parameter_count": 17244,
+      "recipe": "erm_flip",
+      "seed": 82200
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-erm_flip-s82200",
+      "model_id": "p4-confirmation-depthwise_holdout-erm_flip-s82200-e2",
+      "parameter_count": 17244,
+      "recipe": "erm_flip",
+      "seed": 82200
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-label_smooth-s82201",
+      "model_id": "p4-confirmation-depthwise_holdout-label_smooth-s82201-e1",
+      "parameter_count": 17244,
+      "recipe": "label_smooth",
+      "seed": 82201
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-label_smooth-s82201",
+      "model_id": "p4-confirmation-depthwise_holdout-label_smooth-s82201-e2",
+      "parameter_count": 17244,
+      "recipe": "label_smooth",
+      "seed": 82201
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-noise_aug-s82202",
+      "model_id": "p4-confirmation-depthwise_holdout-noise_aug-s82202-e1",
+      "parameter_count": 17244,
+      "recipe": "noise_aug",
+      "seed": 82202
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "depthwise_holdout",
+      "lineage_id": "p4-confirmation-depthwise_holdout-noise_aug-s82202",
+      "model_id": "p4-confirmation-depthwise_holdout-noise_aug-s82202-e2",
+      "parameter_count": 17244,
+      "recipe": "noise_aug",
+      "seed": 82202
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-erm_flip-s82300",
+      "model_id": "p4-confirmation-convnext_holdout-erm_flip-s82300-e1",
+      "parameter_count": 27932,
+      "recipe": "erm_flip",
+      "seed": 82300
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-erm_flip-s82300",
+      "model_id": "p4-confirmation-convnext_holdout-erm_flip-s82300-e2",
+      "parameter_count": 27932,
+      "recipe": "erm_flip",
+      "seed": 82300
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-label_smooth-s82301",
+      "model_id": "p4-confirmation-convnext_holdout-label_smooth-s82301-e1",
+      "parameter_count": 27932,
+      "recipe": "label_smooth",
+      "seed": 82301
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-label_smooth-s82301",
+      "model_id": "p4-confirmation-convnext_holdout-label_smooth-s82301-e2",
+      "parameter_count": 27932,
+      "recipe": "label_smooth",
+      "seed": 82301
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-noise_aug-s82302",
+      "model_id": "p4-confirmation-convnext_holdout-noise_aug-s82302-e1",
+      "parameter_count": 27932,
+      "recipe": "noise_aug",
+      "seed": 82302
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "convnext_holdout",
+      "lineage_id": "p4-confirmation-convnext_holdout-noise_aug-s82302",
+      "model_id": "p4-confirmation-convnext_holdout-noise_aug-s82302-e2",
+      "parameter_count": 27932,
+      "recipe": "noise_aug",
+      "seed": 82302
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-erm_flip-s82400",
+      "model_id": "p4-confirmation-shuffle_holdout-erm_flip-s82400-e1",
+      "parameter_count": 6788,
+      "recipe": "erm_flip",
+      "seed": 82400
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-erm_flip-s82400",
+      "model_id": "p4-confirmation-shuffle_holdout-erm_flip-s82400-e2",
+      "parameter_count": 6788,
+      "recipe": "erm_flip",
+      "seed": 82400
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-label_smooth-s82401",
+      "model_id": "p4-confirmation-shuffle_holdout-label_smooth-s82401-e1",
+      "parameter_count": 6788,
+      "recipe": "label_smooth",
+      "seed": 82401
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-label_smooth-s82401",
+      "model_id": "p4-confirmation-shuffle_holdout-label_smooth-s82401-e2",
+      "parameter_count": 6788,
+      "recipe": "label_smooth",
+      "seed": 82401
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-noise_aug-s82402",
+      "model_id": "p4-confirmation-shuffle_holdout-noise_aug-s82402-e1",
+      "parameter_count": 6788,
+      "recipe": "noise_aug",
+      "seed": 82402
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "shuffle_holdout",
+      "lineage_id": "p4-confirmation-shuffle_holdout-noise_aug-s82402",
+      "model_id": "p4-confirmation-shuffle_holdout-noise_aug-s82402-e2",
+      "parameter_count": 6788,
+      "recipe": "noise_aug",
+      "seed": 82402
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-erm_flip-s82500",
+      "model_id": "p4-confirmation-dilated_holdout-erm_flip-s82500-e1",
+      "parameter_count": 15196,
+      "recipe": "erm_flip",
+      "seed": 82500
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-erm_flip-s82500",
+      "model_id": "p4-confirmation-dilated_holdout-erm_flip-s82500-e2",
+      "parameter_count": 15196,
+      "recipe": "erm_flip",
+      "seed": 82500
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-label_smooth-s82501",
+      "model_id": "p4-confirmation-dilated_holdout-label_smooth-s82501-e1",
+      "parameter_count": 15196,
+      "recipe": "label_smooth",
+      "seed": 82501
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-label_smooth-s82501",
+      "model_id": "p4-confirmation-dilated_holdout-label_smooth-s82501-e2",
+      "parameter_count": 15196,
+      "recipe": "label_smooth",
+      "seed": 82501
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-noise_aug-s82502",
+      "model_id": "p4-confirmation-dilated_holdout-noise_aug-s82502-e1",
+      "parameter_count": 15196,
+      "recipe": "noise_aug",
+      "seed": 82502
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "dilated_holdout",
+      "lineage_id": "p4-confirmation-dilated_holdout-noise_aug-s82502",
+      "model_id": "p4-confirmation-dilated_holdout-noise_aug-s82502-e2",
+      "parameter_count": 15196,
+      "recipe": "noise_aug",
+      "seed": 82502
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-erm_flip-s82600",
+      "model_id": "p4-confirmation-gated_holdout-erm_flip-s82600-e1",
+      "parameter_count": 71324,
+      "recipe": "erm_flip",
+      "seed": 82600
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-erm_flip-s82600",
+      "model_id": "p4-confirmation-gated_holdout-erm_flip-s82600-e2",
+      "parameter_count": 71324,
+      "recipe": "erm_flip",
+      "seed": 82600
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-label_smooth-s82601",
+      "model_id": "p4-confirmation-gated_holdout-label_smooth-s82601-e1",
+      "parameter_count": 71324,
+      "recipe": "label_smooth",
+      "seed": 82601
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-label_smooth-s82601",
+      "model_id": "p4-confirmation-gated_holdout-label_smooth-s82601-e2",
+      "parameter_count": 71324,
+      "recipe": "label_smooth",
+      "seed": 82601
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 1,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-noise_aug-s82602",
+      "model_id": "p4-confirmation-gated_holdout-noise_aug-s82602-e1",
+      "parameter_count": 71324,
+      "recipe": "noise_aug",
+      "seed": 82602
+    },
+    {
+      "bank_split": "confirmation",
+      "epoch": 2,
+      "family": "gated_holdout",
+      "lineage_id": "p4-confirmation-gated_holdout-noise_aug-s82602",
+      "model_id": "p4-confirmation-gated_holdout-noise_aug-s82602-e2",
+      "parameter_count": 71324,
+      "recipe": "noise_aug",
+      "seed": 82602
+    }
+  ],
+  "pair_budget_designs": {
+    "all_pairs": {
+      "directed_pair_measurements": 30,
+      "pair_groups": [
+        "Brightness|GaussianNoise",
+        "Brightness|JPEGCompression",
+        "Brightness|MotionBlur",
+        "Brightness|Pixelate",
+        "Brightness|ShotNoise",
+        "GaussianNoise|JPEGCompression",
+        "GaussianNoise|MotionBlur",
+        "GaussianNoise|Pixelate",
+        "GaussianNoise|ShotNoise",
+        "JPEGCompression|MotionBlur",
+        "JPEGCompression|Pixelate",
+        "JPEGCompression|ShotNoise",
+        "MotionBlur|Pixelate",
+        "MotionBlur|ShotNoise",
+        "Pixelate|ShotNoise"
+      ]
+    },
+    "g0": {
+      "directed_pair_measurements": 0,
+      "pair_groups": []
+    },
+    "random_five": {
+      "designs": [
+        [
+          "Brightness|GaussianNoise",
+          "Brightness|JPEGCompression",
+          "Brightness|ShotNoise",
+          "GaussianNoise|ShotNoise",
+          "JPEGCompression|Pixelate"
+        ],
+        [
+          "Brightness|GaussianNoise",
+          "Brightness|JPEGCompression",
+          "GaussianNoise|MotionBlur",
+          "JPEGCompression|MotionBlur",
+          "JPEGCompression|Pixelate"
+        ],
+        [
+          "Brightness|GaussianNoise",
+          "Brightness|Pixelate",
+          "GaussianNoise|ShotNoise",
+          "JPEGCompression|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "Brightness|GaussianNoise",
+          "GaussianNoise|MotionBlur",
+          "JPEGCompression|ShotNoise",
+          "MotionBlur|Pixelate",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|JPEGCompression",
+          "Brightness|MotionBlur",
+          "Brightness|Pixelate",
+          "GaussianNoise|ShotNoise",
+          "JPEGCompression|ShotNoise"
+        ],
+        [
+          "Brightness|JPEGCompression",
+          "Brightness|MotionBlur",
+          "Brightness|ShotNoise",
+          "GaussianNoise|Pixelate",
+          "JPEGCompression|MotionBlur"
+        ],
+        [
+          "Brightness|JPEGCompression",
+          "Brightness|ShotNoise",
+          "GaussianNoise|MotionBlur",
+          "GaussianNoise|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "Brightness|MotionBlur",
+          "Brightness|Pixelate",
+          "JPEGCompression|Pixelate",
+          "MotionBlur|Pixelate",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|MotionBlur",
+          "GaussianNoise|JPEGCompression",
+          "GaussianNoise|MotionBlur",
+          "JPEGCompression|MotionBlur",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|MotionBlur",
+          "GaussianNoise|JPEGCompression",
+          "GaussianNoise|MotionBlur",
+          "MotionBlur|ShotNoise",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|MotionBlur",
+          "GaussianNoise|ShotNoise",
+          "JPEGCompression|MotionBlur",
+          "JPEGCompression|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "Brightness|Pixelate",
+          "GaussianNoise|JPEGCompression",
+          "JPEGCompression|MotionBlur",
+          "MotionBlur|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "Brightness|Pixelate",
+          "GaussianNoise|ShotNoise",
+          "MotionBlur|Pixelate",
+          "MotionBlur|ShotNoise",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|Pixelate",
+          "JPEGCompression|MotionBlur",
+          "JPEGCompression|Pixelate",
+          "MotionBlur|ShotNoise",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|Pixelate",
+          "JPEGCompression|Pixelate",
+          "JPEGCompression|ShotNoise",
+          "MotionBlur|ShotNoise",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|ShotNoise",
+          "GaussianNoise|MotionBlur",
+          "GaussianNoise|Pixelate",
+          "JPEGCompression|ShotNoise",
+          "Pixelate|ShotNoise"
+        ],
+        [
+          "Brightness|ShotNoise",
+          "GaussianNoise|ShotNoise",
+          "JPEGCompression|MotionBlur",
+          "MotionBlur|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "GaussianNoise|JPEGCompression",
+          "GaussianNoise|MotionBlur",
+          "JPEGCompression|MotionBlur",
+          "JPEGCompression|Pixelate",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "GaussianNoise|JPEGCompression",
+          "GaussianNoise|Pixelate",
+          "JPEGCompression|Pixelate",
+          "JPEGCompression|ShotNoise",
+          "MotionBlur|ShotNoise"
+        ],
+        [
+          "GaussianNoise|MotionBlur",
+          "GaussianNoise|Pixelate",
+          "JPEGCompression|Pixelate",
+          "JPEGCompression|ShotNoise",
+          "Pixelate|ShotNoise"
+        ]
+      ],
+      "directed_pair_measurements_each": 10
+    },
+    "selected_five": {
+      "directed_pair_measurements": 10,
+      "pair_groups": "chosen by deterministic greedy forward selection on development targets only"
+    },
+    "selection_algorithm": {
+      "objective": "development-only macro normalized six-coordinate MAE",
+      "procedure": "Forward selection starts from no pair groups; at each of five steps, evaluate every remaining group added to the current set, refit the six metric-specific ridge forecasters on development rows, and choose the group with the smallest development macro normalized MAE. Ties are broken by lexical pair-group name. No confirmation target outcome is used.",
+      "q_selection": "For each metric, q is selected on development outcomes using the full-pair symmetric formula, then held fixed for g0, selected-five, random-five, and all-pairs forecasters. This isolates pair-budget effects from q selection.",
+      "ridge_alpha": 1.0
+    }
+  },
+  "primary_analysis": {
+    "decision_rule": "Report every point estimate and 95% interval regardless of direction. A positive selected-pair utility statement requires selected-five to improve on g0 and to beat the pre-generated random-five mean under the frozen interval analysis. The all-pairs contrast is reported as a calibration-cost curve; no equivalence/non-inferiority claim is allowed because no justified margin is pre-registered. Selection regret is mandatory reporting, not a post-outcome tuning target.",
+    "interval": "hierarchical paired bootstrap: family, lineage within family, and reversal group",
+    "primary_contrast": "selected-five minus all-pairs macro normalized MAE on confirmation",
+    "secondary_contrasts": [
+      "selected-five versus g0 macro normalized MAE",
+      "selected-five versus mean of 20 random-five designs",
+      "controlled model-rank Spearman",
+      "accuracy top-1 selection regret",
+      "all six native-coordinate MAEs",
+      "number of directed pair measurements per new model"
+    ]
+  },
+  "prior_target_reversal_groups_excluded": [
+    "Brightness>GaussianNoise>JPEGCompression>Pixelate>ShotNoise>MotionBlur",
+    "Brightness>GaussianNoise>JPEGCompression>ShotNoise>MotionBlur",
+    "Brightness>GaussianNoise>JPEGCompression>ShotNoise>MotionBlur>Pixelate",
+    "Brightness>GaussianNoise>MotionBlur>ShotNoise",
+    "Brightness>GaussianNoise>MotionBlur>ShotNoise>Pixelate>JPEGCompression",
+    "Brightness>GaussianNoise>Pixelate>JPEGCompression>MotionBlur>ShotNoise",
+    "Brightness>GaussianNoise>Pixelate>MotionBlur>JPEGCompression",
+    "Brightness>GaussianNoise>ShotNoise>MotionBlur",
+    "Brightness>GaussianNoise>ShotNoise>Pixelate>JPEGCompression",
+    "Brightness>JPEGCompression>MotionBlur>GaussianNoise>Pixelate",
+    "Brightness>JPEGCompression>Pixelate>GaussianNoise",
+    "Brightness>JPEGCompression>Pixelate>GaussianNoise>MotionBlur",
+    "Brightness>JPEGCompression>ShotNoise>GaussianNoise>Pixelate>MotionBlur",
+    "Brightness>JPEGCompression>ShotNoise>MotionBlur",
+    "Brightness>JPEGCompression>ShotNoise>MotionBlur>Pixelate>GaussianNoise",
+    "Brightness>JPEGCompression>ShotNoise>Pixelate>GaussianNoise>MotionBlur",
+    "Brightness>MotionBlur>GaussianNoise>JPEGCompression>ShotNoise>Pixelate",
+    "Brightness>MotionBlur>GaussianNoise>ShotNoise",
+    "Brightness>MotionBlur>JPEGCompression>Pixelate>GaussianNoise",
+    "Brightness>MotionBlur>JPEGCompression>Pixelate>GaussianNoise>ShotNoise",
+    "Brightness>MotionBlur>JPEGCompression>ShotNoise>GaussianNoise",
+    "Brightness>MotionBlur>JPEGCompression>ShotNoise>GaussianNoise>Pixelate",
+    "Brightness>MotionBlur>JPEGCompression>ShotNoise>Pixelate",
+    "Brightness>MotionBlur>Pixelate>GaussianNoise>ShotNoise>JPEGCompression",
+    "Brightness>MotionBlur>ShotNoise>GaussianNoise>JPEGCompression>Pixelate",
+    "Brightness>MotionBlur>ShotNoise>Pixelate>GaussianNoise",
+    "Brightness>MotionBlur>ShotNoise>Pixelate>JPEGCompression",
+    "Brightness>MotionBlur>ShotNoise>Pixelate>JPEGCompression>GaussianNoise",
+    "Brightness>Pixelate>JPEGCompression>ShotNoise>MotionBlur>GaussianNoise",
+    "Brightness>Pixelate>ShotNoise>MotionBlur",
+    "Brightness>Pixelate>ShotNoise>MotionBlur>GaussianNoise",
+    "Brightness>ShotNoise>GaussianNoise>JPEGCompression",
+    "Brightness>ShotNoise>JPEGCompression>GaussianNoise>MotionBlur",
+    "Brightness>ShotNoise>JPEGCompression>MotionBlur",
+    "Brightness>ShotNoise>JPEGCompression>Pixelate",
+    "Brightness>ShotNoise>Pixelate>MotionBlur>GaussianNoise",
+    "GaussianNoise>Brightness>JPEGCompression>Pixelate",
+    "GaussianNoise>Brightness>MotionBlur>ShotNoise",
+    "GaussianNoise>Brightness>Pixelate>JPEGCompression",
+    "GaussianNoise>Brightness>Pixelate>JPEGCompression>ShotNoise>MotionBlur",
+    "GaussianNoise>Brightness>ShotNoise>MotionBlur",
+    "GaussianNoise>Brightness>ShotNoise>MotionBlur>Pixelate",
+    "GaussianNoise>JPEGCompression>Brightness>Pixelate>MotionBlur>ShotNoise",
+    "GaussianNoise>JPEGCompression>Brightness>ShotNoise>MotionBlur",
+    "GaussianNoise>JPEGCompression>MotionBlur>ShotNoise",
+    "GaussianNoise>JPEGCompression>Pixelate>MotionBlur>ShotNoise",
+    "GaussianNoise>JPEGCompression>ShotNoise>Pixelate",
+    "GaussianNoise>MotionBlur>Brightness>Pixelate>ShotNoise",
+    "GaussianNoise>MotionBlur>Brightness>Pixelate>ShotNoise>JPEGCompression",
+    "GaussianNoise>MotionBlur>Brightness>ShotNoise>JPEGCompression",
+    "GaussianNoise>MotionBlur>JPEGCompression>Pixelate",
+    "GaussianNoise>MotionBlur>JPEGCompression>Pixelate>Brightness>ShotNoise",
+    "GaussianNoise>MotionBlur>JPEGCompression>ShotNoise",
+    "GaussianNoise>MotionBlur>Pixelate>JPEGCompression",
+    "GaussianNoise>MotionBlur>ShotNoise>Pixelate>JPEGCompression",
+    "GaussianNoise>Pixelate>Brightness>JPEGCompression>MotionBlur",
+    "GaussianNoise>Pixelate>Brightness>MotionBlur",
+    "GaussianNoise>Pixelate>JPEGCompression>Brightness>ShotNoise>MotionBlur",
+    "GaussianNoise>Pixelate>JPEGCompression>ShotNoise>MotionBlur",
+    "GaussianNoise>Pixelate>MotionBlur>ShotNoise",
+    "GaussianNoise>Pixelate>MotionBlur>ShotNoise>JPEGCompression",
+    "GaussianNoise>Pixelate>ShotNoise>Brightness>JPEGCompression",
+    "GaussianNoise>Pixelate>ShotNoise>JPEGCompression",
+    "GaussianNoise>ShotNoise>Brightness>JPEGCompression",
+    "GaussianNoise>ShotNoise>Brightness>Pixelate>JPEGCompression",
+    "GaussianNoise>ShotNoise>Brightness>Pixelate>JPEGCompression>MotionBlur",
+    "GaussianNoise>ShotNoise>Brightness>Pixelate>MotionBlur",
+    "GaussianNoise>ShotNoise>JPEGCompression>Pixelate>Brightness>MotionBlur",
+    "GaussianNoise>ShotNoise>JPEGCompression>Pixelate>MotionBlur",
+    "GaussianNoise>ShotNoise>MotionBlur>Brightness>JPEGCompression",
+    "GaussianNoise>ShotNoise>MotionBlur>Pixelate>Brightness>JPEGCompression",
+    "GaussianNoise>ShotNoise>Pixelate>Brightness>MotionBlur",
+    "GaussianNoise>ShotNoise>Pixelate>JPEGCompression",
+    "GaussianNoise>ShotNoise>Pixelate>MotionBlur",
+    "JPEGCompression>Brightness>GaussianNoise>ShotNoise>Pixelate",
+    "JPEGCompression>GaussianNoise>Brightness>Pixelate",
+    "JPEGCompression>GaussianNoise>Brightness>Pixelate>MotionBlur>ShotNoise",
+    "JPEGCompression>GaussianNoise>Pixelate>ShotNoise>MotionBlur",
+    "JPEGCompression>MotionBlur>Brightness>GaussianNoise>ShotNoise>Pixelate",
+    "JPEGCompression>MotionBlur>GaussianNoise>ShotNoise",
+    "JPEGCompression>MotionBlur>Pixelate>ShotNoise",
+    "JPEGCompression>MotionBlur>ShotNoise>Brightness>Pixelate",
+    "JPEGCompression>Pixelate>Brightness>GaussianNoise>ShotNoise>MotionBlur",
+    "JPEGCompression>Pixelate>GaussianNoise>MotionBlur>Brightness>ShotNoise",
+    "JPEGCompression>Pixelate>ShotNoise>MotionBlur",
+    "JPEGCompression>ShotNoise>Brightness>MotionBlur",
+    "JPEGCompression>ShotNoise>Brightness>Pixelate>GaussianNoise>MotionBlur",
+    "JPEGCompression>ShotNoise>MotionBlur>GaussianNoise>Brightness>Pixelate",
+    "JPEGCompression>ShotNoise>MotionBlur>Pixelate",
+    "JPEGCompression>ShotNoise>Pixelate>GaussianNoise>MotionBlur",
+    "MotionBlur>Brightness>JPEGCompression>ShotNoise>Pixelate",
+    "MotionBlur>Brightness>ShotNoise>Pixelate",
+    "MotionBlur>GaussianNoise>Brightness>JPEGCompression>Pixelate>ShotNoise",
+    "MotionBlur>GaussianNoise>Brightness>Pixelate",
+    "MotionBlur>GaussianNoise>ShotNoise>Brightness>JPEGCompression>Pixelate",
+    "MotionBlur>GaussianNoise>ShotNoise>JPEGCompression>Pixelate",
+    "MotionBlur>JPEGCompression>Brightness>GaussianNoise>Pixelate",
+    "MotionBlur>JPEGCompression>GaussianNoise>ShotNoise",
+    "MotionBlur>JPEGCompression>Pixelate>ShotNoise",
+    "MotionBlur>JPEGCompression>ShotNoise>Brightness>Pixelate",
+    "MotionBlur>JPEGCompression>ShotNoise>GaussianNoise>Brightness>Pixelate",
+    "MotionBlur>Pixelate>Brightness>GaussianNoise>JPEGCompression>ShotNoise",
+    "MotionBlur>Pixelate>Brightness>JPEGCompression>GaussianNoise>ShotNoise",
+    "MotionBlur>Pixelate>GaussianNoise>ShotNoise",
+    "MotionBlur>ShotNoise>Brightness>JPEGCompression>GaussianNoise>Pixelate",
+    "MotionBlur>ShotNoise>GaussianNoise>Brightness>JPEGCompression>Pixelate",
+    "MotionBlur>ShotNoise>GaussianNoise>JPEGCompression>Brightness>Pixelate",
+    "Pixelate>Brightness>GaussianNoise>MotionBlur>ShotNoise",
+    "Pixelate>Brightness>JPEGCompression>GaussianNoise>MotionBlur>ShotNoise",
+    "Pixelate>Brightness>JPEGCompression>GaussianNoise>ShotNoise",
+    "Pixelate>Brightness>MotionBlur>JPEGCompression>ShotNoise",
+    "Pixelate>GaussianNoise>Brightness>ShotNoise",
+    "Pixelate>GaussianNoise>MotionBlur>Brightness>JPEGCompression>ShotNoise",
+    "Pixelate>GaussianNoise>MotionBlur>ShotNoise",
+    "Pixelate>JPEGCompression>Brightness>GaussianNoise>MotionBlur>ShotNoise",
+    "Pixelate>JPEGCompression>Brightness>GaussianNoise>ShotNoise",
+    "Pixelate>JPEGCompression>MotionBlur>ShotNoise",
+    "Pixelate>MotionBlur>Brightness>ShotNoise",
+    "Pixelate>MotionBlur>GaussianNoise>ShotNoise",
+    "Pixelate>MotionBlur>JPEGCompression>GaussianNoise>Brightness>ShotNoise"
+  ],
+  "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
+  "research_question": "How much pair-calibration can be removed while preserving the usefulness of composition forecasts on held-out target words and fresh model lineages?",
+  "scope": "CIFAR-100 fine labels with the same six clean-room ImageNet-C-style operators used in Phases 3A/3B; not official CIFAR-C/ImageNet-C and not independent corruption-implementation replication. Phase 3A/3B are unchanged.",
+  "seeds": {
+    "confirmation_lineage_base": 82100,
+    "development_lineage_base": 81100,
+    "random_pair_design_seed": 24802,
+    "target_word_seed": 24801
+  },
+  "status": "PROSPECTIVE_PAIR_BUDGET_PROTOCOL_FROZEN_CONFIRMATION_OUTCOMES_UNOPENED",
+  "target_words": {
+    "confirmation": [
+      [
+        "GaussianNoise",
+        "Pixelate",
+        "Brightness",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "Brightness",
+        "Pixelate",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "Brightness",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Brightness",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "Brightness",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "Brightness",
+        "GaussianNoise"
+      ],
+      [
+        "MotionBlur",
+        "ShotNoise",
+        "Brightness",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "Brightness",
+        "ShotNoise",
+        "MotionBlur"
+      ],
+      [
+        "Brightness",
+        "MotionBlur",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "Pixelate",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Pixelate",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "ShotNoise",
+        "MotionBlur",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "MotionBlur",
+        "ShotNoise",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "Pixelate",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "Pixelate",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "MotionBlur",
+        "JPEGCompression",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "Pixelate",
+        "MotionBlur",
+        "JPEGCompression",
+        "GaussianNoise",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "GaussianNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "Pixelate"
+      ],
+      [
+        "MotionBlur",
+        "Brightness",
+        "GaussianNoise",
+        "Pixelate",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Pixelate",
+        "GaussianNoise",
+        "Brightness",
+        "MotionBlur"
+      ],
+      [
+        "JPEGCompression",
+        "Brightness",
+        "GaussianNoise",
+        "ShotNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "ShotNoise",
+        "GaussianNoise",
+        "Brightness",
+        "JPEGCompression"
+      ],
+      [
+        "GaussianNoise",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "Pixelate",
+        "ShotNoise",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "ShotNoise",
+        "Pixelate",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "Pixelate",
+        "MotionBlur",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "MotionBlur",
+        "Pixelate",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "MotionBlur",
+        "Brightness",
+        "JPEGCompression",
+        "GaussianNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "GaussianNoise",
+        "JPEGCompression",
+        "Brightness",
+        "MotionBlur"
+      ],
+      [
+        "JPEGCompression",
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur",
+        "JPEGCompression"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "Pixelate",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "Pixelate",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "JPEGCompression",
+        "ShotNoise",
+        "Pixelate",
+        "Brightness",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "Brightness",
+        "Pixelate",
+        "ShotNoise",
+        "JPEGCompression"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "ShotNoise",
+        "Pixelate",
+        "Brightness",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "Brightness",
+        "Pixelate",
+        "ShotNoise",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "JPEGCompression",
+        "Pixelate",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "Pixelate",
+        "JPEGCompression",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "JPEGCompression",
+        "Pixelate",
+        "MotionBlur",
+        "ShotNoise",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "ShotNoise",
+        "MotionBlur",
+        "Pixelate",
+        "JPEGCompression",
+        "Brightness"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "Brightness",
+        "ShotNoise",
+        "JPEGCompression",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "JPEGCompression",
+        "ShotNoise",
+        "Brightness",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "Pixelate",
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur",
+        "Pixelate",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "JPEGCompression",
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate",
+        "JPEGCompression",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression",
+        "Brightness",
+        "MotionBlur",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "MotionBlur",
+        "Brightness",
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise"
+      ]
+    ],
+    "development": [
+      [
+        "Brightness",
+        "GaussianNoise",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "Brightness",
+        "Pixelate",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "Pixelate",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "JPEGCompression",
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate",
+        "JPEGCompression"
+      ],
+      [
+        "GaussianNoise",
+        "Pixelate",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "Pixelate",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "ShotNoise",
+        "Brightness",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "Brightness",
+        "ShotNoise",
+        "GaussianNoise"
+      ],
+      [
+        "JPEGCompression",
+        "Brightness",
+        "ShotNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "ShotNoise",
+        "Brightness",
+        "JPEGCompression"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "MotionBlur",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "Pixelate",
+        "GaussianNoise",
+        "MotionBlur",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "MotionBlur",
+        "GaussianNoise",
+        "Pixelate",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "Pixelate",
+        "JPEGCompression",
+        "GaussianNoise",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "GaussianNoise",
+        "JPEGCompression",
+        "Pixelate",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "MotionBlur",
+        "Pixelate",
+        "Brightness",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "Brightness",
+        "Pixelate",
+        "MotionBlur",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "Pixelate",
+        "JPEGCompression",
+        "GaussianNoise",
+        "MotionBlur",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "MotionBlur",
+        "GaussianNoise",
+        "JPEGCompression",
+        "Pixelate"
+      ],
+      [
+        "JPEGCompression",
+        "Pixelate",
+        "GaussianNoise",
+        "Brightness",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Brightness",
+        "GaussianNoise",
+        "Pixelate",
+        "JPEGCompression"
+      ],
+      [
+        "Brightness",
+        "MotionBlur",
+        "Pixelate",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "Pixelate",
+        "MotionBlur",
+        "Brightness"
+      ],
+      [
+        "Brightness",
+        "ShotNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "MotionBlur",
+        "JPEGCompression",
+        "ShotNoise",
+        "Brightness"
+      ],
+      [
+        "Pixelate",
+        "JPEGCompression",
+        "GaussianNoise",
+        "MotionBlur",
+        "Brightness",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Brightness",
+        "MotionBlur",
+        "GaussianNoise",
+        "JPEGCompression",
+        "Pixelate"
+      ],
+      [
+        "Brightness",
+        "GaussianNoise",
+        "MotionBlur",
+        "JPEGCompression",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "JPEGCompression",
+        "MotionBlur",
+        "GaussianNoise",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "Brightness",
+        "ShotNoise",
+        "Pixelate",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "Pixelate",
+        "ShotNoise",
+        "Brightness",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "JPEGCompression",
+        "GaussianNoise",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "GaussianNoise",
+        "JPEGCompression"
+      ],
+      [
+        "GaussianNoise",
+        "JPEGCompression",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "JPEGCompression",
+        "GaussianNoise"
+      ],
+      [
+        "GaussianNoise",
+        "Pixelate",
+        "MotionBlur",
+        "JPEGCompression",
+        "Brightness",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "Brightness",
+        "JPEGCompression",
+        "MotionBlur",
+        "Pixelate",
+        "GaussianNoise"
+      ],
+      [
+        "Brightness",
+        "MotionBlur",
+        "Pixelate",
+        "GaussianNoise",
+        "JPEGCompression",
+        "ShotNoise"
+      ],
+      [
+        "ShotNoise",
+        "JPEGCompression",
+        "GaussianNoise",
+        "Pixelate",
+        "MotionBlur",
+        "Brightness"
+      ],
+      [
+        "GaussianNoise",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "Pixelate",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "Pixelate",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "GaussianNoise"
+      ],
+      [
+        "JPEGCompression",
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate",
+        "Brightness",
+        "MotionBlur"
+      ],
+      [
+        "MotionBlur",
+        "Brightness",
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise",
+        "JPEGCompression"
+      ],
+      [
+        "JPEGCompression",
+        "Brightness",
+        "MotionBlur",
+        "ShotNoise",
+        "GaussianNoise",
+        "Pixelate"
+      ],
+      [
+        "Pixelate",
+        "GaussianNoise",
+        "ShotNoise",
+        "MotionBlur",
+        "Brightness",
+        "JPEGCompression"
+      ]
+    ]
+  }
+}

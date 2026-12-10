@@ -1,0 +1,237 @@
+{
+  "analysis_status": "FROZEN_CONFIRMATION_NO_RETUNING",
+  "aotl_source_only": {
+    "accuracy_mae_pp": 1.6978626561539885,
+    "accuracy_model_rank_spearman": 0.6405737802933351,
+    "accuracy_top1_selection_regret_pp": 0.8666666666666671,
+    "information_regime": "source-only probit line; no target-composition behavior inputs"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "hierarchy": "architecture family -> lineage within family; crossed with reversal group",
+    "seed": 24803
+  },
+  "calibration_cost": {
+    "all_pairs_directed_pairs": 30,
+    "g0_directed_pairs": 0,
+    "random5_directed_pairs_each": 10,
+    "selected5_directed_pairs": 10
+  },
+  "family_macro_error_improvement_over_g0": {
+    "convnext_holdout": 0.22384989771668748,
+    "depthwise_holdout": 0.08842073068376465,
+    "dilated_holdout": 0.16258554605209438,
+    "gated_holdout": 0.11166238556965544,
+    "residual_holdout": 0.14166048338391843,
+    "shuffle_holdout": 0.10945297503392383
+  },
+  "frozen_selected_pair_groups": [
+    "Brightness|GaussianNoise",
+    "Brightness|MotionBlur",
+    "Brightness|Pixelate",
+    "GaussianNoise|Pixelate",
+    "MotionBlur|ShotNoise"
+  ],
+  "limitations": [
+    "clean-room common-corruption operators shared with Phases 3A/3B; not official CIFAR-C/ImageNet-C",
+    "five-pair selection is development-set-selected and evaluated once on this held-out confirmation slice",
+    "ATC/AC/DoC target-unlabeled baselines were not run; aggregate behavior tables do not contain the required per-example confidence outputs",
+    "source-only AOTL is the only additional literature baseline in the frozen R2 comparison"
+  ],
+  "lineages": 18,
+  "methods": {
+    "all_pairs": {
+      "accuracy_top1_regret_pp": 0.038333333333333365,
+      "macro_controlled_rank": 0.6997805842220916,
+      "macro_normalized_mae": 0.39514288275347464,
+      "per_metric": {
+        "accuracy": {
+          "controlled_model_rank_spearman": 0.6781425427476017,
+          "mae": 0.008857731623883687,
+          "raw_model_rank_spearman": 0.8540468819663205,
+          "top1_selection_regret_pp": 0.038333333333333365
+        },
+        "balanced_accuracy": {
+          "controlled_model_rank_spearman": 0.6770656295835861,
+          "mae": 0.008857731704181077,
+          "raw_model_rank_spearman": 0.8541167292615579
+        },
+        "ece": {
+          "controlled_model_rank_spearman": 0.5339391291545214,
+          "mae": 0.012958014311150635,
+          "raw_model_rank_spearman": 0.6423565066590468
+        },
+        "feature_drift": {
+          "controlled_model_rank_spearman": 0.6158600312910384,
+          "mae": 0.45679673696819734,
+          "raw_model_rank_spearman": 0.7755684255684255
+        },
+        "margin": {
+          "controlled_model_rank_spearman": 0.8456410001478949,
+          "mae": 0.004689148642542891,
+          "raw_model_rank_spearman": 0.938120978120978
+        },
+        "mean_confidence": {
+          "controlled_model_rank_spearman": 0.8480351724079068,
+          "mae": 0.008233414887192887,
+          "raw_model_rank_spearman": 0.9533547833547833
+        }
+      }
+    },
+    "g0": {
+      "accuracy_top1_regret_pp": 0.8666666666666671,
+      "macro_controlled_rank": 0.31191975228013585,
+      "macro_normalized_mae": 0.5568523189585469,
+      "per_metric": {
+        "accuracy": {
+          "controlled_model_rank_spearman": 0.13882558915772075,
+          "mae": 0.01358367040175252,
+          "raw_model_rank_spearman": 0.7446274555354476,
+          "top1_selection_regret_pp": 0.8666666666666671
+        },
+        "balanced_accuracy": {
+          "controlled_model_rank_spearman": 0.14228074587820244,
+          "mae": 0.013583670638135377,
+          "raw_model_rank_spearman": 0.7452715744643703
+        },
+        "ece": {
+          "controlled_model_rank_spearman": 0.07811033562802366,
+          "mae": 0.016110793201353134,
+          "raw_model_rank_spearman": 0.4402564445763631
+        },
+        "feature_drift": {
+          "controlled_model_rank_spearman": -0.041850336732577494,
+          "mae": 0.6227504198178542,
+          "raw_model_rank_spearman": 0.4232175032175032
+        },
+        "margin": {
+          "controlled_model_rank_spearman": 0.779804720421213,
+          "mae": 0.0069595560936027544,
+          "raw_model_rank_spearman": 0.9004719004719006
+        },
+        "mean_confidence": {
+          "controlled_model_rank_spearman": 0.7743474593282328,
+          "mae": 0.011409210946659143,
+          "raw_model_rank_spearman": 0.9252595452595452
+        }
+      }
+    },
+    "selected5": {
+      "accuracy_top1_regret_pp": 0.038333333333333365,
+      "macro_controlled_rank": 0.6653788478503125,
+      "macro_normalized_mae": 0.41724698255187276,
+      "per_metric": {
+        "accuracy": {
+          "controlled_model_rank_spearman": 0.5797363419083391,
+          "mae": 0.009659737762392413,
+          "raw_model_rank_spearman": 0.8336210459109297,
+          "top1_selection_regret_pp": 0.038333333333333365
+        },
+        "balanced_accuracy": {
+          "controlled_model_rank_spearman": 0.5763507124503101,
+          "mae": 0.009659737859473556,
+          "raw_model_rank_spearman": 0.8330070253658746
+        },
+        "ece": {
+          "controlled_model_rank_spearman": 0.5498433526632881,
+          "mae": 0.013266651140687067,
+          "raw_model_rank_spearman": 0.6485542685542686
+        },
+        "feature_drift": {
+          "controlled_model_rank_spearman": 0.5932044159725557,
+          "mae": 0.46744765687493633,
+          "raw_model_rank_spearman": 0.7654568854568855
+        },
+        "margin": {
+          "controlled_model_rank_spearman": 0.8594866418549748,
+          "mae": 0.004897597903778594,
+          "raw_model_rank_spearman": 0.9364092664092666
+        },
+        "mean_confidence": {
+          "controlled_model_rank_spearman": 0.8336516222524075,
+          "mae": 0.009027427761788658,
+          "raw_model_rank_spearman": 0.9452252252252252
+        }
+      }
+    }
+  },
+  "metrics": [
+    "margin",
+    "feature_drift",
+    "ece",
+    "balanced_accuracy",
+    "accuracy",
+    "mean_confidence"
+  ],
+  "models": 36,
+  "primary_contrasts": {
+    "selected5_minus_all_pairs": {
+      "ci95": [
+        0.0005825070926292,
+        0.05452687918553982
+      ],
+      "draws": 10000,
+      "hierarchy": "architecture family -> lineage within family; crossed with reversal group",
+      "point": 0.022104099798398103,
+      "seed": 24814
+    },
+    "selected5_minus_g0": {
+      "ci95": [
+        -0.19410496247487455,
+        -0.08594137907057696
+      ],
+      "draws": 10000,
+      "hierarchy": "architecture family -> lineage within family; crossed with reversal group",
+      "point": -0.13960533640667405,
+      "seed": 24813
+    }
+  },
+  "protocol": "V4-P4-CIFAR100-PAIR-BUDGET-001",
+  "random_five": {
+    "design_macro_normalized_mae": {
+      "random5_00": 0.45411996079372713,
+      "random5_01": 0.4409132997573326,
+      "random5_02": 0.43034614511339897,
+      "random5_03": 0.436703611050371,
+      "random5_04": 0.45458658189624174,
+      "random5_05": 0.4509768780996782,
+      "random5_06": 0.41718701904275796,
+      "random5_07": 0.4555140781987722,
+      "random5_08": 0.4330619519517037,
+      "random5_09": 0.41321440533298415,
+      "random5_10": 0.4360238155737657,
+      "random5_11": 0.4297495895966332,
+      "random5_12": 0.4288900019669154,
+      "random5_13": 0.4267989996421357,
+      "random5_14": 0.42848444747044384,
+      "random5_15": 0.4381058789394596,
+      "random5_16": 0.43234315093779535,
+      "random5_17": 0.427784363718847,
+      "random5_18": 0.4321960962342774,
+      "random5_19": 0.4437005522506876
+    },
+    "maximum_macro_normalized_mae": 0.4555140781987722,
+    "mean_macro_normalized_mae": 0.4355350413783964,
+    "median_macro_normalized_mae": 0.43270255144474956,
+    "minimum_macro_normalized_mae": 0.41321440533298415,
+    "selected5_minus_random_mean_hierarchical_ci": {
+      "ci95": [
+        -0.03736307828225725,
+        0.0005420347490055877
+      ],
+      "draws": 10000,
+      "hierarchy": "architecture family -> lineage within family; crossed with reversal group",
+      "point": -0.018288058826523637,
+      "seed": 24804
+    }
+  },
+  "rows": 2160,
+  "selected_five_utility_gate": {
+    "passed": false,
+    "rule": "selected-five improves over g0 and mean random-five; both paired hierarchical 95% CI upper bounds < 0",
+    "selected5_better_than_g0": true,
+    "selected5_better_than_random_mean": false
+  },
+  "status": "PHASE4_PAIR_BUDGET_CONFIRMATION_ANALYZED",
+  "target_words": 60
+}

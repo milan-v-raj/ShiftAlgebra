@@ -1,0 +1,20 @@
+# Large artifacts: data, checkpoints, pools, caches (kept out of Git)
+data/
+checkpoints/
+checkpoints_v4/
+pools/
+pools_v2/
+results/*.npz
+results/*.pt
+results/preds/
+results/models/
+results_v2/*.npz
+results_v2/*.pt
+results_v2/preds/
+results_v2/models/
+__pycache__/
+*.pyc
+.venv/
+
+# Generated handoff bundle; keep source utilities tracked, not the archive.
+handoff/*.zip

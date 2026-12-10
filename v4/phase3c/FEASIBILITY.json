@@ -1,0 +1,43 @@
+{
+  "assessment_date": "2026-10-07",
+  "phase": "3C",
+  "requested_benchmark": "official CIFAR-10-C with an inference-only pretrained CIFAR-10 model bank",
+  "status": "NOT_RUN_DATA_AND_CHECKPOINT_ACCESS_BLOCKED",
+  "scientific_result": null,
+  "gate_evaluated": false,
+  "decision_type": "operational feasibility stop, not a scientific failure",
+  "environment": {
+    "python": "3.11.2",
+    "cpu_cores": 2,
+    "memory_gib_approx": 3.8,
+    "free_disk_gib_approx": 20,
+    "venv_present": false,
+    "missing_packages": ["torch", "torchvision", "numpy", "scipy", "Pillow"],
+    "local_cifar10c_archive_or_arrays_found": false,
+    "local_model_checkpoints_found": false
+  },
+  "access_checks": [
+    {
+      "resource": "Hendrycks CIFAR-C source code",
+      "url": "https://github.com/hendrycks/robustness/blob/master/ImageNet-C/create_c/make_cifar_c.py",
+      "result": "GitHub source was accessible; it does not provide the full CIFAR-10-C archive"
+    },
+    {
+      "resource": "CIFAR-10-C archive endpoint",
+      "url": "https://zenodo.org/record/2535967/files/CIFAR-10-C.tar",
+      "result": "TLS connection failed with SSL_ERROR_SYSCALL in this sandbox"
+    },
+    {
+      "resource": "Candidate pretrained CIFAR-10 model bank",
+      "url": "https://github.com/huyvnphan/PyTorch_CIFAR10",
+      "result": "GitHub source was accessible; README directs users to a 933 MB Box bundle or Google Drive backup; no checkpoint files are present locally"
+    }
+  ],
+  "integrity_constraints": {
+    "phase3a_or_phase3b_retuned": false,
+    "clean_room_proxy_substituted": false,
+    "confirmation_behavior_opened": false,
+    "phase3c_protocol_frozen": false
+  },
+  "report": "v4/phase3c/FEASIBILITY_AND_STOP_REPORT.md"
+}

@@ -298,6 +298,7 @@ def _run(audit_only: bool) -> dict:
         "full_bank_training_started": False,
         "checkpoints_created": False,
         "calibration_behavior_measured": False,
+        "behavior_opened": False,
         "target_behavior_opened": False,
         "created_utc": now,
     }

@@ -1,0 +1,6 @@
+# Phase-5 protocol environment (Python 3.11), CPU execution uses two threads.
+numpy==1.26.4
+Pillow==10.4.0
+scipy==1.14.1
+torch==2.5.1
+torchvision==0.20.1

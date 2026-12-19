@@ -1,0 +1,20 @@
+{
+  "status": "TRAINING_ONLY_RESOURCE_PILOTS_RECORDED_FROM_PRIOR_PHASE5_RUNS",
+  "purpose": "CPU feasibility only; no reserved-image behavior was measured.",
+  "prior_run_scope": "Isolated five-step runs using the actual 48,000-image training complement, batch 128, channels_last, and two CPU threads. One optimizer step was warm-up and excluded from each reported mean.",
+  "reconstruction_note": "The prior continuation branch's per-family pilot JSONs were not present on this clean branch. This record was reconstructed from the preceding session's logged pilot output and exact aggregate projection; the pilots were not rerun, and the per-family step means shown here are rounded to six decimals.",
+  "steps_per_epoch": 375,
+  "epochs": 20,
+  "recipes_per_family": 3,
+  "projection_seconds_recorded_at_full_precision": 234495.957,
+  "projection_hours_recorded_at_full_precision": 65.13776583333334,
+  "projection_note": "Projection is optimizer-step work only; it excludes full-epoch loading, checkpoints, and evaluation and is not a wall-time guarantee.",
+  "families": [
+    {"family": "resnet18_cifar", "display_name": "ResNet-18", "mean_optimizer_step_seconds_reported": 2.534299, "peak_process_rss_mib_reported": 1785.0},
+    {"family": "wide_resnet28_4", "display_name": "WideResNet-28-4", "mean_optimizer_step_seconds_reported": 3.657980, "peak_process_rss_mib_reported": 2127.9},
+    {"family": "densenet121_cifar", "display_name": "DenseNet-121", "mean_optimizer_step_seconds_reported": 1.903193, "peak_process_rss_mib_reported": 1816.5},
+    {"family": "mobilenet_v3_large_cifar", "display_name": "MobileNetV3-Large", "mean_optimizer_step_seconds_reported": 0.544820, "peak_process_rss_mib_reported": 1477.4},
+    {"family": "efficientnet_b0_cifar", "display_name": "EfficientNet-B0", "mean_optimizer_step_seconds_reported": 0.984005, "peak_process_rss_mib_reported": 1869.2},
+    {"family": "convnext_tiny_cifar", "display_name": "ConvNeXt-Tiny", "mean_optimizer_step_seconds_reported": 0.797745, "peak_process_rss_mib_reported": 1568.0}
+  ]
+}
